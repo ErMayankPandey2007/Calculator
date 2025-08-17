@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function btnpress(x)
+        {
+            document.getElementById("t1").value += x;
+        }
+        function cleardata()
+        {
+            document.getElementById("t1").value="";
+        }
+        function result()
+        {
+            var a=document.getElementById("t1").value;
+        
+        var b=eval(a);
+        document.getElementById("t1").value=b;
+        }
+        function backpress()
+        {
+            var a= document.getElementById("t1").value;
+            var l=a.length;
+            var b=a.substr(0,l-1);
+            document.getElementById("t1").value =b;
+        }
+    </script>
+    <style>
+        button{
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <table border="5px">
+        <tr>
+            <td colspan="4"> <input readonly id="t1" placeholder="Calculate Here---"/></td>
+        </tr>
+        <tr>
+            <td bgcolor="yellow" align="center"><button onclick="cleardata('c')">c</button></td>
+            <td bgcolor="pink"align="center"><button onclick="backpress()">&larr;</button></td>
+            <td bgcolor="green"align="center"><button onclick="btnpress('%')">%</button></td>
+            <td bgcolor="red"align="center"><button onclick="btnpress('/')">/</button></td>
+        </tr>
+        <tr> <td><button onclick="btnpress('7')">7</button></td>
+            <td><button onclick="btnpress('8')">8</button></td>
+            <td><button onclick="btnpress('9')">9</button></td>
+            <td><button onclick="btnpress('*')">*</button></td>
+        </tr>
+        <tr>
+            <td> <button onclick="btnpress('4')">4</button></td>
+            <td><button onclick="btnpress('5')">5</button></td>
+            <td><button onclick="btnpress('6')">6</button></td>
+            <td><button onclick="btnpress('-')">-</button></td>
+        </tr>
+        <tr>
+            <td> <button onclick="btnpress('1')">1</button></td>
+            <td><button onclick="btnpress('2')">2</button></td>
+            <td><button onclick="btnpress('3')">3</button></td>
+            <td><button onclick="btnpress('+')">+</button></td>
+         
+        </tr>
+        <tr>
+            <td> <button onclick="btnpress('0')">0</button></td>
+            <td><button onclick="btnpress('00')">00</button></td>
+            <td><button onclick="btnpress('.')">.</button></td>
+            <td><button onclick="result('=')">=</button></td>
+        </tr>
+
+    </table>
+</body>
+</html>
